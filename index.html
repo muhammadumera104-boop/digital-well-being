@@ -12,6 +12,7 @@
 <style>
 /* Layout concept: one phone-width column. Calm "bridge at dusk" blues, a warm lamp-amber for gentle warnings, coral only on the help screen. System fonts only, so the app makes zero third-party requests. */
 :root{
+  --on-help:#ffffff;
   --bg:#eef2f5; --surface:#ffffff; --surface-2:#f3f6f8; --line:#d8e0e6;
   --ink:#14232b; --muted:#53636f;
   --primary:#1f5f8b; --on-primary:#ffffff; --primary-soft:#e1edf5; --primary-ink:#174a6c;
@@ -28,7 +29,7 @@
     --ink:#e7eff3; --muted:#9db0bc;
     --primary:#7bbdee; --on-primary:#07202f; --primary-soft:#1a3345; --primary-ink:#a9d6f5;
     --warm:#f2b441; --warm-soft:#3a2e12; --warm-ink:#f6d28a;
-    --help-soft:#3a2418; --help-ink:#f5b894; --help:#f0a477;
+    --help-soft:#3a2418; --help-ink:#f5b894; --help:#f0a477; --on-help:#2a1206;
     --c-study:#6aa7e0; --c-work:#4cbfae; --c-fun:#a58ce8; --c-social:#e0b04a; --c-sleep:#8f93ee; --c-mood:#f0a35a;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
     color-scheme:dark;
@@ -39,7 +40,7 @@
   --ink:#e7eff3; --muted:#9db0bc;
   --primary:#7bbdee; --on-primary:#07202f; --primary-soft:#1a3345; --primary-ink:#a9d6f5;
   --warm:#f2b441; --warm-soft:#3a2e12; --warm-ink:#f6d28a;
-  --help-soft:#3a2418; --help-ink:#f5b894; --help:#f0a477;
+  --help-soft:#3a2418; --help-ink:#f5b894; --help:#f0a477; --on-help:#2a1206;
   --c-study:#6aa7e0; --c-work:#4cbfae; --c-fun:#a58ce8; --c-social:#e0b04a; --c-sleep:#8f93ee; --c-mood:#f0a35a;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
   color-scheme:dark;
@@ -79,11 +80,11 @@ a{color:var(--primary-ink)}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 .btn.soft{background:var(--primary-soft);color:var(--primary-ink)}
 .btn.warm{background:var(--warm);color:#3a2500}
-.btn.sm{min-height:40px;padding:6px 14px;font-size:.9rem;border-radius:12px}
-.btn.link{background:none;border:none;color:var(--primary-ink);padding:6px 4px;min-height:40px;text-decoration:underline}
+.btn.sm{min-height:44px;padding:6px 14px;font-size:.9rem;border-radius:12px}
+.btn.link{background:none;border:none;color:var(--primary-ink);padding:6px 4px;min-height:44px;text-decoration:underline}
 .chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:8px}
 .chip[aria-pressed="true"],.chip.on{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-ink)}
-.chip.sm{min-height:36px;padding:4px 12px;font-size:.9rem}
+.chip.sm{min-height:44px;padding:4px 12px;font-size:.9rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label,.label{font-weight:700;font-size:.9rem}
@@ -92,7 +93,7 @@ textarea{min-height:110px;resize:vertical}
 input[type=range]{width:100%;accent-color:var(--primary);min-height:36px}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--primary-soft);color:var(--primary-ink);font-size:.8rem;font-weight:700}
 .pill.warm{background:var(--warm-soft);color:var(--warm-ink)}
-.pill.ghost{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.pill.ghost{background:var(--surface-2);color:var(--muted)}
 /* tab bar */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabs ul{list-style:none;margin:0 auto;padding:6px max(6px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:repeat(5,1fr);max-width:480px;gap:2px}
@@ -128,11 +129,12 @@ input[type=range]{width:100%;accent-color:var(--primary);min-height:36px}
 .clockwrap .ring-bg{stroke:var(--line)}
 .clockwrap .ring{stroke:var(--primary);transition:stroke-dashoffset .9s linear}
 .clockwrap.warn .ring{stroke:var(--warm)}
+.clockwrap.warn~.progress i{background:var(--warm)}
 .clockwrap .t{position:relative;text-align:center}
 .clockwrap .t b{display:block;font-size:2.6rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
 .banner{border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;background:var(--warm-soft);color:var(--warm-ink);border:1px solid color-mix(in srgb,var(--warm) 50%,transparent)}
 .banner.calm{background:var(--primary-soft);color:var(--primary-ink);border-color:transparent}
-.note{border-radius:14px;padding:10px 12px;background:var(--surface-2);border:1px dashed var(--line);font-size:.86rem;color:var(--muted)}
+.note{border-radius:4px 14px 14px 4px;padding:10px 12px;background:var(--surface-2);border-left:4px solid var(--line);font-size:.86rem;color:var(--muted)}
 .help-card{background:var(--help-soft);border-color:transparent;color:var(--help-ink)}
 .help-card h2,.help-card a.big{color:var(--help-ink)}
 .contact{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
@@ -179,10 +181,44 @@ ul.plain{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;g
 ul.plain li{display:flex;gap:10px;align-items:flex-start}
 ul.plain li .ico{color:var(--primary);margin-top:2px;width:20px;height:20px}
 .swap-text{font-size:1.15rem;font-weight:700;line-height:1.3;text-wrap:balance}
+/* affordances: everything tappable reacts to hover and press */
+.btn,.chip,.reason,.face,.quick,.icon-btn,.set-btn{transition:transform .08s ease,filter .12s ease,border-color .12s ease}
+.btn:not(:disabled):hover{filter:brightness(1.08)}
+.chip:hover,.reason:hover,.face:hover,.quick:hover,.icon-btn:hover,.set-btn:hover{border-color:var(--primary)}
+.btn:not(:disabled):active,button.chip:active,.reason:active,.face:active,.quick:active,.icon-btn:active,.set-btn:active{transform:scale(.97)}
+.btn.danger{background:var(--help);color:var(--on-help)}
+/* signifiers: a tick, not only colour, marks what is selected */
+button.chip[aria-pressed="true"]::before{content:"\2713";font-weight:800}
+.reason,.face{position:relative}
+.reason[aria-pressed="true"]::after,.face[aria-pressed="true"]::after{content:"\2713";position:absolute;top:4px;right:7px;font-size:.85rem;font-weight:800;color:var(--primary-ink)}
+.set-btn{min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.85rem;cursor:pointer}
+.quick{min-height:86px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;padding:12px;display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-content:start;align-items:center;text-align:left;box-shadow:var(--shadow)}
+.quick .ico{width:26px;height:26px}
+.quick b{grid-column:1/-1;grid-row:2;font-size:.95rem;line-height:1.2}
+.quick small{grid-column:1/-1;color:var(--muted);font-size:.8rem;line-height:1.3}
+.quick .go{grid-row:1;grid-column:2;color:var(--primary-ink);font-weight:800;font-size:1.15rem}
+.quick.helpq{background:var(--help-soft);border-color:transparent;color:var(--help-ink)}
+.quick.helpq small,.quick.helpq .go{color:var(--help-ink)}
+.private{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.private .ico{width:16px;height:16px}
+.ends{display:flex;justify-content:space-between;font-size:.76rem;font-weight:700;color:var(--muted)}
+.progress{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden;width:100%;border:1px solid var(--line)}
+.progress i{display:block;height:100%;background:var(--primary);border-radius:99px;transition:width .4s linear}
+.field-error{color:var(--help-ink);font-size:.86rem;font-weight:700}
+.field-error:empty{display:none}
+[aria-invalid="true"]{border-color:var(--help)!important}
+.saved{display:flex;align-items:center;gap:6px;font-size:.88rem;font-weight:700;color:var(--primary-ink)}
+.banner.error{background:var(--help-soft);color:var(--help-ink);border-color:var(--help)}
+.toast{display:flex;align-items:center;gap:12px;width:max-content}
+.toast button{border:0;background:none;color:inherit;font-weight:800;text-decoration:underline;min-height:44px;margin:-10px 0;cursor:pointer}
+.breather{width:170px;height:170px;border-radius:50%;background:var(--primary-soft);border:3px solid var(--primary);margin:14px auto;transform:scale(.6);display:grid;place-items:center}
+.breath-word{font-size:1.5rem;font-weight:800;text-align:center}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:.92rem}
 </style>
 </head>
 <body>
-<div id="app" class="app"></div>
+<noscript><p style="padding:24px">MindBridge needs JavaScript turned on to run. Nothing is sent anywhere.</p></noscript>
+<div id="app" class="app"><p role="status" style="padding:24px;text-align:center">Loading MindBridge&hellip;</p></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script type="application/json" id="content">
@@ -441,6 +477,44 @@ const MBCore = (() => {
     return out;
   }
 
+  /* ---- calming exercise: one minute of slow breathing (in 4 s, out 6 s, six rounds) ---- */
+  const BREATH = { inMs: 4000, outMs: 6000, rounds: 6 };
+  function breathPhase(elapsedMs) {
+    const cycle = BREATH.inMs + BREATH.outMs, total = cycle * BREATH.rounds;
+    const e = Math.max(0, Math.min(total, elapsedMs));
+    const done = e >= total, round = done ? BREATH.rounds : Math.floor(e / cycle) + 1, inCycle = done ? cycle : e % cycle;
+    return { done, round, rounds: BREATH.rounds, phase: done ? 'done' : inCycle < BREATH.inMs ? 'in' : 'out', secondsLeft: Math.ceil((total - e) / 1000), progress: e / total };
+  }
+
+  /* ---- input constraints ---- */
+  function minutesError(v) {
+    const n = Number(v);
+    if (String(v).trim() === '' || !Number.isInteger(n) || n < 1 || n > 240) return 'Enter a whole number from 1 to 240 minutes.';
+    return '';
+  }
+  function phoneError(v) {
+    const p = String(v || '').trim();
+    if (!p) return '';
+    if (!/^\+?[0-9 ()-]+$/.test(p) || p.replace(/\D/g, '').length < 3) return 'Use digits only (spaces, +, - and brackets are fine).';
+    return '';
+  }
+
+  /* ---- privacy controls ---- */
+  function dataSummary(state) {
+    return {
+      checkins: state.checkins.length,
+      sessions: state.sessions.length,
+      people: ['counselor', 'trusted'].filter(k => state.contacts[k].name || state.contacts[k].phone).length,
+      callers: state.settings.allowedContacts.length
+    };
+  }
+  function clearHistory(state, kind) {
+    if (kind === 'checkins') state.checkins = [];
+    else if (kind === 'sessions') { state.sessions = []; state.pair = null; }
+    else return false;
+    return true;
+  }
+
   /* ---- misc ---- */
   function planFriendText(swap, when) {
     return 'Assalam o Alaikum! Are you free ' + (when || 'later today') + '? I was thinking: ' + swap.text.charAt(0).toLowerCase() + swap.text.slice(1) + '. Phones away. Let me know.';
@@ -449,7 +523,7 @@ const MBCore = (() => {
   /* Remove every trace and give back a fresh state. */
   function deleteAll(storage, key) { try { storage.removeItem(key); } catch (e) { /* storage unavailable: nothing was kept */ } return defaultState(); }
 
-  return { SCHEMA_VERSION, WARN_MS, EXT_MIN, FOCUS_IDS, MAX_FOCUS, GROUP_OF, dateKey, addDays, defaultState, migrate, isHeavy, heavyNudge, clampMin, totalMin, endsAt, remainingMs, isOver, shouldWarn, startSession, extendActive, endActive, pairStatus, startPaired, quietNow, weekSummary, sampleWeek, planFriendText, exportJSON, deleteAll };
+  return { SCHEMA_VERSION, WARN_MS, EXT_MIN, FOCUS_IDS, MAX_FOCUS, GROUP_OF, dateKey, addDays, defaultState, migrate, isHeavy, heavyNudge, clampMin, totalMin, endsAt, remainingMs, isOver, shouldWarn, startSession, extendActive, endActive, pairStatus, startPaired, quietNow, weekSummary, sampleWeek, planFriendText, exportJSON, deleteAll, BREATH, breathPhase, minutesError, phoneError, dataSummary, clearHistory };
 })();
 if (typeof module !== 'undefined') module.exports = MBCore;
 </script>
@@ -465,8 +539,11 @@ const t = k => (T[S.settings.lang] || T.en)[k] || T.en[k] || k;
 
 /* ---------- state (device only) ---------- */
 let memoryOnly = false;
+let loadError = false;
 function load() {
-  try { const raw = localStorage.getItem(STORE_KEY); if (raw) return MB.migrate(JSON.parse(raw)); } catch (e) { memoryOnly = true; }
+  let raw = null;
+  try { raw = localStorage.getItem(STORE_KEY); } catch (e) { memoryOnly = true; }
+  if (raw) { try { return MB.migrate(JSON.parse(raw)); } catch (e) { loadError = true; } }
   return MB.defaultState();
 }
 let S = load();
@@ -474,6 +551,7 @@ function save() {
   if (!S.profile.consentAt) return;            // nothing is saved before the privacy note is accepted
   try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) { memoryOnly = true; }
 }
+const savedMsg = text => memoryOnly ? 'Kept only until you close this page: storage is blocked.' : text;
 function ensureDefaults() {
   if (!S.settings.windDownItems.length) S.settings.windDownItems = CONTENT.windDown.map((text, i) => ({ id: 'd' + i, text }));
 }
@@ -484,9 +562,10 @@ const ui = {
   tab: 'today', modal: null,
   welcome: { focus: [] },
   setup: { type: 'study', minutes: 45, goal: '', pairOn: false, pairType: 'gaming', pairMin: 30, step: 1 },
-  checkin: { mood: null, sleep: 7, pulled: null },
+  checkin: { mood: null, sleep: null, pulled: null },
   felt: null, swapKind: 'all', swapId: null, reframe: 0,
-  wdEdit: false, editContact: null, planText: '', planCopied: false
+  wdEdit: false, editContact: null, planText: '', planCopied: false,
+  prevTab: 'today', confirm: null, contactError: '', callerError: '', crashed: false
 };
 const reasonOf = id => CONTENT.reasons.find(r => r.id === id);
 const today = () => MB.dateKey(new Date());
@@ -512,8 +591,12 @@ const ICONS = {
   share: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>',
   download: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
-  copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>'
+  copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  breathe: '<path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h7"/>',
+  mood: '<circle cx="12" cy="12" r="9"/><path d="M8 14.5c1 1.2 2.4 1.8 4 1.8s3-.6 4-1.8M9 9.5h.01M15 9.5h.01"/>'
 };
+const privateTag = (text = 'Private: stays on this device') => `<span class="private">${ic('lock')}${text}</span>`;
 const ic = (n, cls = '') => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
 const LOGO = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--primary)"/><path d="M10 40c8-18 36-18 44 0" fill="none" stroke="var(--on-primary)" stroke-width="4.5" stroke-linecap="round"/><path d="M10 40h44" stroke="var(--on-primary)" stroke-width="4.5" stroke-linecap="round"/><path d="M22 40v-8M32 40v-10M42 40v-8" stroke="var(--on-primary)" stroke-width="3" stroke-linecap="round" opacity=".75"/></svg>`;
 const fmt12 = hhmm => { const [h, m] = hhmm.split(':').map(Number); const ap = h >= 12 ? 'pm' : 'am'; return ((h + 11) % 12 + 1) + ':' + String(m).padStart(2, '0') + ' ' + ap; };
@@ -522,10 +605,13 @@ function fmtClock(ms) {
   const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
   return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(ss).padStart(2, '0');
 }
-let toastTimer;
-function toast(msg) {
-  const el = document.getElementById('toast'); el.textContent = msg;
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.textContent = ''; }, 3200);
+let toastTimer, undoFn = null;
+/* Immediate feedback. When `undo` is given, the message carries an Undo button for 6 seconds. */
+function toast(msg, undo) {
+  const el = document.getElementById('toast'); el.textContent = ''; undoFn = undo || null;
+  const span = document.createElement('span'); span.textContent = msg; el.appendChild(span);
+  if (undo) { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Undo'; b.dataset.act = 'undo'; el.appendChild(b); }
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.textContent = ''; undoFn = null; }, undo ? 6000 : 3200);
 }
 const FACES = ['😞', '😕', '😐', '🙂', '😄'], FACE_LABELS = ['Very low', 'Low', 'Okay', 'Good', 'Great'];
 function applyTheme() {
@@ -546,7 +632,7 @@ const buzz = () => { try { navigator.vibrate && navigator.vibrate([120, 80, 120]
 /* ---------- views ---------- */
 function topBar() {
   return `<header class="top"><div class="brand">${LOGO}<span>MindBridge</span></div>
-  <button class="icon-btn" data-act="go" data-v="prefs" aria-label="Settings">${ic('settings')}</button></header>`;
+  <button class="set-btn" data-act="go" data-v="prefs">${ic('settings')}<span>Settings</span></button></header>`;
 }
 function tabBar() {
   const tabs = [['today', 'today'], ['session', 'session'], ['unwind', 'unwind'], ['week', 'week'], ['help', 'help']];
@@ -554,12 +640,20 @@ function tabBar() {
     `<li class="${id === 'help' ? 'help' : ''}"><button data-act="go" data-v="${id}" ${ui.tab === id ? 'aria-current="page"' : ''}>${ic(ico)}<span>${t(id)}</span></button></li>`).join('')}</ul></nav>`;
 }
 
+function howItWorks() {
+  return `<section class="card flat stack" style="gap:8px" aria-label="How MindBridge works"><h2>How it works</h2><ol class="steps small">
+    <li><b>Choose</b> what the phone is for and for how long, like setting a kitchen timer.</li>
+    <li><b>Use</b> your app. You get one gentle warning 5 minutes before the end.</li>
+    <li><b>Look back</b> in My week, like reading your own diary. No scores.</li></ol></section>`;
+}
 function viewWelcome() {
   const n = ui.welcome.focus.length;
   return `<main class="stack welcome">
     <div class="logo" style="width:64px">${LOGO}</div>
     <div class="stack" style="gap:8px"><h1>Use your phone on purpose.</h1>
     <p class="muted">MindBridge helps you decide how long, get a gentle warning before time is up, wind down at night, and know who to talk to. It does not block anything and it never judges you.</p></div>
+    ${loadError ? `<div class="banner error" role="alert"><div><b>Saved data could not be read.</b><div class="small">Starting again will replace it with fresh data.</div></div></div>` : ''}
+    ${howItWorks()}
     <section class="card stack" style="gap:12px" aria-labelledby="priv"><h2 id="priv" class="row" style="gap:8px">${ic('shield')} Your privacy, in plain words</h2>
       <ul class="plain small">
         <li>${ic('check')}<span>No account, name, email or phone number. Ever.</span></li>
@@ -583,24 +677,31 @@ function viewToday() {
   const nudge = MB.heavyNudge(S.checkins, today());
   return `<main class="stack">
     <div><p class="eyebrow">Assalam o Alaikum</p><h1>${greet}.</h1></div>
-    ${nudge ? `<section class="card help-card stack" style="gap:8px"><h2>Two heavy days in a row.</h2><p class="small">Talking to someone can help. A bad day is information, not failure, and you do not have to sort it out alone.</p><div><button class="btn sm" style="background:var(--help);color:#fff" data-act="go" data-v="help">See who can help</button></div></section>` : ''}
+    ${nudge ? `<section class="card help-card stack" style="gap:8px"><h2>Two heavy days recently.</h2><p class="small">Talking to someone can help. A bad day is information, not failure, and you do not have to sort it out alone.</p><div><button class="btn sm danger" data-act="go" data-v="help">See who can help &rarr;</button></div></section>` : ''}
     <section class="hero"><svg class="arc" viewBox="0 0 64 64" aria-hidden="true"><path d="M2 52C10 6 54 6 62 52" fill="none" stroke="currentColor" stroke-width="3"/><path d="M2 52h60M16 52V30M32 52V16M48 52V30" stroke="currentColor" stroke-width="2"/></svg>
       ${a ? `<p class="eyebrow" style="color:inherit;opacity:.8">Session running</p><h2>${esc(reasonOf(a.type).label)} until ${new Date(MB.endsAt(a)).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</h2><button class="btn" data-act="go" data-v="session">Open my session</button>`
         : `<p class="eyebrow" style="color:inherit;opacity:.8">Before you open it</p><h2>Decide how long, first.</h2><p class="small" style="margin-top:4px">Pick what it is for and a time you can live with.</p><button class="btn" data-act="pauseOpen">Pause and choose</button>`}
     </section>
+    <section aria-labelledby="qa" class="stack" style="gap:10px"><h2 id="qa">Quick actions</h2><div class="grid2">
+      <button class="quick" data-act="toCheckin">${ic('mood')}<b>Mood check-in</b><span class="go" aria-hidden="true">&rarr;</span><small>${ci ? 'Done today. Tap to change it.' : '20 seconds, private'}</small></button>
+      <button class="quick" data-act="breathOpen">${ic('breathe')}<b>Calm breathing</b><span class="go" aria-hidden="true">&rarr;</span><small>1 minute, guided</small></button>
+      <button class="quick" data-act="go" data-v="unwind">${ic('unwind')}<b>Wind down</b><span class="go" aria-hidden="true">&rarr;</span><small>Quiet hours and offline ideas</small></button>
+      <button class="quick helpq" data-act="go" data-v="help">${ic('help')}<b>Get help</b><span class="go" aria-hidden="true">&rarr;</span><small>Real people and helplines</small></button>
+    </div></section>
     <section class="card stack" style="gap:10px"><h2>Your plan for today</h2>
       <ul class="plain small">${plans.map(p => `<li>${ic('check')}<span>${esc(p)}</span></li>`).join('')}</ul>
       <div class="row small muted">${quiet ? `<span class="pill warm">Quiet hours are on</span> until ${fmt12(S.settings.quietTo)}` : `<span class="pill">Quiet hours</span> ${fmt12(S.settings.quietFrom)} to ${fmt12(S.settings.quietTo)}`}</div>
     </section>
-    <section class="card stack" aria-labelledby="ci"><div><h2 id="ci">Daily check-in</h2><p class="sub">Private, on this device. Takes 20 seconds.</p></div>
+    <section class="card stack" aria-labelledby="ci" id="checkin"><div><h2 id="ci" tabindex="-1">Daily check-in</h2><p class="sub">Like one line in a diary. Takes 20 seconds.</p>${privateTag()}</div>
       <div><div class="label" id="moodlbl" style="margin-bottom:8px">How is your mood?</div>
-        <div class="faces" role="group" aria-labelledby="moodlbl">${FACES.map((f, i) => `<button class="face" data-act="mood" data-v="${i + 1}" aria-pressed="${ui.checkin.mood === i + 1}" aria-label="${FACE_LABELS[i]}">${f}<span>${FACE_LABELS[i]}</span></button>`).join('')}</div></div>
-      <div class="field"><label for="sleep">Hours slept last night: <b><span data-mirror="checkin.sleep">${ui.checkin.sleep}</span> h</b></label>
-        <input type="range" id="sleep" min="0" max="12" step="0.5" value="${ui.checkin.sleep}" data-bind="checkin.sleep"></div>
+        <div class="faces" role="group" aria-labelledby="moodlbl">${FACES.map((f, i) => `<button class="face" data-act="mood" data-v="${i + 1}" aria-pressed="${ui.checkin.mood === i + 1}" aria-label="${FACE_LABELS[i]}, ${i + 1} of 5">${f}<span>${FACE_LABELS[i]}</span></button>`).join('')}</div><div class="ends" aria-hidden="true" style="margin-top:6px"><span>&larr; 1 lower</span><span>5 better &rarr;</span></div></div>
+      <div class="field"><label for="sleep">Hours slept last night: <b data-mirror="checkin.sleep">${ui.checkin.sleep == null ? 'not set' : ui.checkin.sleep + ' h'}</b></label>
+        <input type="range" id="sleep" min="0" max="12" step="0.5" value="${ui.checkin.sleep == null ? 6 : ui.checkin.sleep}" data-bind="checkin.sleep">
+        <div class="ends" aria-hidden="true"><span>0 h</span><span>6 h</span><span>12 h</span></div></div>
       <div><div class="label" id="pulllbl" style="margin-bottom:8px">What pulled you most today?</div>
         <div class="chips" role="group" aria-labelledby="pulllbl">${CONTENT.pulledBy.map(p => `<button class="chip sm" data-act="pulled" data-v="${p.id}" aria-pressed="${ui.checkin.pulled === p.id}">${esc(p.label)}</button>`).join('')}</div></div>
       <button class="btn block" data-act="saveCheckin" ${ui.checkin.mood ? '' : 'disabled'}>${ci ? "Update today's check-in" : 'Save check-in'}</button>
-      ${ci ? `<p class="tiny muted">Saved for today. You can change it any time.</p>` : ''}
+      ${ci ? `<p class="saved">${ic('check')} Saved today${ci.savedAt ? ' at ' + new Date(ci.savedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : ''}. You can change it any time.</p>` : ui.checkin.mood ? '' : `<p class="tiny muted">Pick a face to turn on Save.</p>`}
     </section>
   </main>`;
 }
@@ -610,11 +711,12 @@ function setupForm() {
   return `<div class="stack">
     <div><div class="label" id="typelbl" style="margin-bottom:8px">What is this time for?</div>
       <div class="grid2" role="group" aria-labelledby="typelbl">${CONTENT.reasons.map(x => `<button class="reason" data-act="pickType" data-v="${x.id}" aria-pressed="${u.type === x.id}">${ic(x.icon)}<b>${esc(x.label)}</b><small>suggested ${x.minutes} min</small></button>`).join('')}</div></div>
-    <div class="field"><label for="mins">How many minutes?</label>
+    <div class="field"><label for="mins">How many minutes? (1 to 240)</label>
       <div class="stepper"><button class="icon-btn" data-act="minStep" data-v="-5" aria-label="5 minutes less">${ic('minus')}</button>
       <input type="number" id="mins" inputmode="numeric" min="1" max="240" value="${u.minutes}" data-bind="setup.minutes" aria-label="Minutes">
       <button class="icon-btn" data-act="minStep" data-v="5" aria-label="5 minutes more">${ic('plus')}</button></div>
-      <div class="chips">${[10, 15, 30, 45, 60].map(m => `<button class="chip sm" data-act="setMin" data-v="${m}" aria-pressed="${Number(u.minutes) === m}">${m}</button>`).join('')}</div></div>
+      <p class="field-error" id="mins-error" role="alert"></p>
+      <div class="chips">${[10, 15, 30, 45, 60].map(m => `<button class="chip sm" data-act="setMin" data-v="${m}" aria-pressed="${Number(u.minutes) === m}">${m} min</button>`).join('')}</div></div>
     <div class="field"><label for="goal">Goal (optional)</label><input type="text" id="goal" maxlength="80" value="${esc(u.goal)}" placeholder="${esc(r.goal)}" data-bind="setup.goal"></div>
     ${u.type === 'study' ? `<div class="card flat stack" style="gap:10px"><label class="check" style="border:0;padding:0"><input type="checkbox" data-act="pairToggle" ${u.pairOn ? 'checked' : ''}><span><b>Study first, then play</b><br><span class="small muted">Plan a reward window that opens when this study session ends.</span></span></label>
       ${u.pairOn ? `<div class="chips">${['gaming', 'watching'].map(x => `<button class="chip sm" data-act="pairType" data-v="${x}" aria-pressed="${u.pairType === x}">${esc(reasonOf(x).label)}</button>`).join('')}${[20, 30, 45].map(m => `<button class="chip sm" data-act="pairMin" data-v="${m}" aria-pressed="${Number(u.pairMin) === m}">${m} min</button>`).join('')}</div>` : ''}</div>` : ''}
@@ -630,21 +732,25 @@ function viewSession() {
     ${pair ? `<section class="card ${pair.unlocked ? '' : 'flat'} stack" style="gap:10px"><div class="row between"><h2>${esc(reasonOf(pair.type).label)} window: ${pair.minutes} min</h2><span class="pill ${pair.unlocked ? '' : 'ghost'}">${pair.unlocked ? 'Unlocked' : 'Opens after study'}</span></div>
       <p class="small muted">${pair.unlocked ? 'Nice work on the study session. Your reward time is ready.' : 'Finish your study session to open this window. It is a plan you made, not a lock.'}</p>
       <div class="row"><button class="btn" data-act="startPaired" ${pair.unlocked ? '' : 'disabled'}>Start ${esc(reasonOf(pair.type).label.toLowerCase())} window</button><button class="btn link" data-act="clearPair">Remove</button></div></section>` : ''}
-    <section class="card">${setupForm()}<button class="btn block" style="margin-top:16px" data-act="startSession">Start session</button></section>
+    <section class="card">${setupForm()}<button class="btn block" style="margin-top:16px" data-act="startSession"><span>Start ${esc(reasonOf(ui.setup.type).label)} session: <span data-mirror="setup.minutes">${esc(ui.setup.minutes)} min</span></span></button></section>
     ${todays.length ? `<section class="card stack" style="gap:6px"><h2>Today so far</h2>${todays.map(s => `<div class="row between small" style="padding:6px 0;border-top:1px solid var(--line)"><span class="row" style="gap:8px">${ic(reasonOf(s.type).icon)} ${esc(reasonOf(s.type).label)}${s.goal ? ' · <span class="muted">' + esc(s.goal) + '</span>' : ''}</span><span class="muted">${s.plannedMin + (s.extended ? 5 : 0)} min${s.feltAfter ? ' · ' + s.feltAfter : ''}</span></div>`).join('')}</section>` : ''}
     <p class="note">MindBridge cannot see your real screen time or lock any app. You plan and log your own sessions. That is on purpose: it needs no permissions and nobody can watch you.</p>
   </main>`;
 }
 
+const pctLeft = (a, now) => Math.round(Math.min(1, Math.max(0, MB.remainingMs(a, now) / (MB.totalMin(a) * 60000))) * 100);
 function sessionRunning(a, now) {
   const rem = MB.remainingMs(a, now), total = MB.totalMin(a) * 60000, warn = rem <= MB.WARN_MS && a.plannedMin > 5;
   const C = 2 * Math.PI * 98, off = C * (1 - Math.max(0, rem) / total);
   return `<main class="stack"><div><p class="eyebrow">${esc(reasonOf(a.type).label)}</p><h1>${a.goal ? esc(a.goal) : 'You are in a session'}</h1></div>
     ${warn ? `<div class="banner" role="alert">${ic('session')}<div><b>5 minutes left.</b><div class="small">A good moment to finish what you are on.</div></div></div>` : ''}
     <section class="card stack" style="align-items:center;gap:10px"><div class="clockwrap ${warn ? 'warn' : ''}" id="clockwrap"><svg viewBox="0 0 230 230" aria-hidden="true"><circle class="ring-bg" cx="115" cy="115" r="98" fill="none" stroke-width="12"/><circle class="ring" id="ring" cx="115" cy="115" r="98" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg>
-      <div class="t"><b id="clock" role="timer">${fmtClock(rem)}</b><span class="small muted">of ${MB.totalMin(a)} min${a.extended ? ' (extended)' : ''}</span></div></div>
+      <div class="t"><b id="clock" role="timer">${fmtClock(rem)}</b><span class="small muted">left of ${MB.totalMin(a)} min${a.extended ? ' (extended)' : ''}</span></div></div>
+      <div class="progress" role="progressbar" aria-label="Planned time left" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pctLeft(a, now)}" id="pbar"><i style="width:${pctLeft(a, now)}%"></i></div>
+      <p class="small" style="font-weight:700"><span id="pct">${pctLeft(a, now)}</span>% of your planned time left</p>
       <p class="small muted" style="text-align:center">Go and open your app. Keep this page open (or installed) so the reminder can reach you.</p>
-      <button class="btn ghost block" data-act="finishNow">I'm done early</button></section>
+      <button class="btn soft block" data-act="breathOpen">${ic('breathe')} Take a 1-minute breathing break</button>
+      <button class="btn ghost block" data-act="finishAsk">I'm done early</button></section>
     ${MB.pairStatus(S) ? `<p class="note">After this study session, your ${esc(reasonOf(S.pair.type).label.toLowerCase())} window (${S.pair.minutes} min) opens in the Session tab.</p>` : ''}
   </main>`;
 }
@@ -657,7 +763,7 @@ function swapPool() { return CONTENT.swaps.filter(s => ui.swapKind === 'all' || 
 function currentSwap() { const pool = swapPool(); return pool.find(s => s.id === ui.swapId) || pool[0]; }
 function swapCard(compact) {
   const sw = currentSwap();
-  return `<section class="card ${compact ? 'flat' : ''} stack" style="gap:10px"><div class="row between"><h2>${compact ? 'Try something offline' : 'Offline ideas'}</h2><button class="icon-btn" data-act="nextSwap" aria-label="Show another idea">${ic('shuffle')}</button></div>
+  return `<section class="card ${compact ? 'flat' : ''} stack" style="gap:10px"><div class="row between"><h2>${compact ? 'Try something offline' : 'Offline ideas'}</h2><button class="btn sm ghost" data-act="nextSwap">${ic('shuffle')} Another idea</button></div>
     ${compact ? '' : `<div class="chips">${[['all', 'Any'], ['solo', 'On my own'], ['friends', 'With friends']].map(([k, l]) => `<button class="chip sm" data-act="swapKind" data-v="${k}" aria-pressed="${ui.swapKind === k}">${l}</button>`).join('')}</div>`}
     <p class="swap-text">${esc(sw.text)}</p><div class="row"><span class="pill ghost">${sw.kind === 'solo' ? 'On my own' : 'With friends'}</span><button class="btn sm soft" data-act="planFriend">Plan it with a friend</button></div></section>`;
 }
@@ -668,6 +774,7 @@ function sessionOver(a) {
     <section class="card stack" style="gap:12px"><div class="chips" role="group" aria-label="How did it feel afterwards">${[['good', 'Good'], ['okay', 'Okay'], ['drained', 'Drained']].map(([v, l]) => `<button class="chip" data-act="felt" data-v="${v}" aria-pressed="${ui.felt === v}">${l}</button>`).join('')}</div>
       <button class="btn block" data-act="endSession">Log it and finish</button>
       ${a.extended ? `<p class="small muted" style="text-align:center">You used your one 5-minute extension.</p>` : `<button class="btn ghost block" data-act="extend">${ic('plus')} 5 more minutes (one time)</button>`}
+      <button class="btn soft block" data-act="breathOpen">${ic('breathe')} Take a 1-minute breathing break</button>
     </section>
     ${r.social ? reframeCard() : ''}
     ${swapCard(true)}
@@ -678,17 +785,22 @@ function sessionOver(a) {
 function viewUnwind() {
   const done = S.windDownDone.date === today() ? S.windDownDone.ids : [], items = S.settings.windDownItems;
   const quiet = MB.quietNow(S.settings.quietFrom, S.settings.quietTo, new Date());
+  const pct = items.length ? Math.round(items.filter(i => done.includes(i.id)).length / items.length * 100) : 0;
+  const doneCount = items.filter(i => done.includes(i.id)).length;
   return `<main class="stack"><div><h1>Unwind</h1><p class="sub">Close the day on your terms.</p></div>
+    <section class="card stack" style="gap:10px" aria-labelledby="cb"><h2 id="cb">Calm breathing</h2><p class="sub">One minute: breathe in for 4 seconds, out for 6. Stop whenever you like.</p><button class="btn block" data-act="breathOpen">${ic('breathe')} Start 1-minute breathing</button></section>
     <section class="card stack" aria-labelledby="qh"><div class="row between"><h2 id="qh">Quiet hours</h2><span class="pill ${quiet ? 'warm' : 'ghost'}">${quiet ? 'On now' : 'Off now'}</span></div>
       <div class="row" style="flex-wrap:nowrap"><div class="field grow"><label for="qf">From</label><input type="time" id="qf" value="${S.settings.quietFrom}" data-bind="S.settings.quietFrom"></div><div class="field grow"><label for="qt">Until</label><input type="time" id="qt" value="${S.settings.quietTo}" data-bind="S.settings.quietTo"></div></div>
       <div class="field"><label for="ac">Who can still call me?</label>
-        <div class="chips">${S.settings.allowedContacts.map((n, i) => `<span class="chip sm on">${esc(n)}<button class="btn link" style="min-height:24px;padding:0" data-act="rmContact" data-v="${i}" aria-label="Remove ${esc(n)}">${ic('x')}</button></span>`).join('') || '<span class="small muted">Nobody added yet. Names stay on this device.</span>'}</div>
-        <div class="row" style="flex-wrap:nowrap"><input type="text" id="ac" maxlength="30" placeholder="e.g. Ammi, Abbu, my brother"><button class="btn soft" data-act="addContact">Add</button></div></div>
+        <div class="chips">${S.settings.allowedContacts.map((n, i) => `<span class="chip sm on">${esc(n)}<button class="btn link" style="min-width:32px;padding:0" data-act="rmContact" data-v="${i}" aria-label="Remove ${esc(n)}">${ic('x')}</button></span>`).join('') || '<span class="small muted">Nobody added yet. Names stay on this device.</span>'}</div>
+        <div class="row" style="flex-wrap:nowrap"><input type="text" id="ac" maxlength="30" placeholder="e.g. Ammi, Abbu, my brother" aria-describedby="ac-error" ${ui.callerError ? 'aria-invalid="true"' : ''}><button class="btn soft" data-act="addContact">Add</button></div>
+        <p class="field-error" id="ac-error" role="alert">${esc(ui.callerError)}</p></div>
       <details><summary>Turn on Do Not Disturb: Android</summary><div>${esc(CONTENT.dnd.android)}</div></details>
       <details><summary>Turn on Focus: iPhone</summary><div>${esc(CONTENT.dnd.iphone)}</div></details>
       <p class="note">A website cannot silence other apps for you. Set the schedule once on your phone using the steps above; MindBridge keeps your plan and reminds you.</p></section>
     <section class="card stack" aria-labelledby="wd"><div class="row between"><h2 id="wd">Evening wind-down</h2><button class="btn sm ghost" data-act="wdEdit">${ui.wdEdit ? 'Done' : 'Edit list'}</button></div>
-      <p class="sub">${done.length} of ${items.length} done today. Resets tomorrow.</p>
+      <p class="sub">A bedtime checklist. ${doneCount} of ${items.length} done today. Resets tomorrow.</p>
+      <div class="progress" role="progressbar" aria-label="Wind-down progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
       <div>${items.map(it => `<div class="check ${done.includes(it.id) ? 'done' : ''}"><label class="row grow" style="flex-wrap:nowrap;cursor:pointer"><input type="checkbox" data-act="wdTick" data-v="${it.id}" ${done.includes(it.id) ? 'checked' : ''}><span>${esc(it.text)}</span></label>${ui.wdEdit ? `<button class="icon-btn" data-act="wdRemove" data-v="${it.id}" aria-label="Remove ${esc(it.text)}">${ic('trash')}</button>` : ''}</div>`).join('')}</div>
       ${ui.wdEdit ? `<div class="row" style="flex-wrap:nowrap"><input type="text" id="wdnew" maxlength="60" placeholder="Add your own step"><button class="btn soft" data-act="wdAdd">Add</button></div><button class="btn link" data-act="wdReset">Restore the default list</button>` : ''}</section>
     ${swapCard(false)}
@@ -721,25 +833,26 @@ function viewWeek() {
   if (!w.hasData) w = MB.sampleWeek(today());
   const G = [['study', 'Study', 'var(--c-study)'], ['work', 'Client work', 'var(--c-work)'], ['fun', 'Games & watching', 'var(--c-fun)'], ['social', 'Chats & news', 'var(--c-social)']];
   const moodWord = w.avgMood == null ? '–' : FACE_LABELS[Math.round(w.avgMood) - 1];
-  return `<main class="stack"><div><h1>My week</h1><p class="sub">Private patterns, no scores. Last 7 days.</p></div>
-    ${w.sample ? `<div class="banner calm">${ic('week')}<div><b>Example data.</b><div class="small">This is a sample week so you can see how it looks. Your own sessions and check-ins replace it.</div></div></div>` : ''}
-    <div class="tiles"><div class="tile"><span class="tiny muted">Planned time</span><b>${Math.floor(w.total / 60)}h ${w.total % 60}m</b></div><div class="tile"><span class="tiny muted">Avg sleep</span><b>${w.avgSleep == null ? '–' : w.avgSleep.toFixed(1) + ' h'}</b></div><div class="tile"><span class="tiny muted">Avg mood</span><b>${moodWord}</b></div></div>
+  return `<main class="stack"><div><h1>My week</h1><p class="sub">Your last 7 days, like a diary. No scores.</p>${privateTag()}</div>
+    ${w.sample ? `<div class="banner calm">${ic('week')}<div><b>Example data.</b><div class="small">This is a sample week so you can see how it looks. Your own sessions and check-ins replace it.</div><button class="btn sm soft" style="margin-top:8px" data-act="toCheckin">Do today's check-in &rarr;</button></div></div>` : ''}
+    <div class="tiles"><div class="tile"><span class="tiny muted">Planned time</span><b>${Math.floor(w.total / 60)}h ${w.total % 60}m</b></div><div class="tile"><span class="tiny muted">Average sleep</span><b>${w.avgSleep == null ? '–' : w.avgSleep.toFixed(1) + ' h'}</b></div><div class="tile"><span class="tiny muted">Average mood</span><b>${moodWord}</b>${w.avgMood == null ? '' : `<span class="tiny muted">${w.avgMood.toFixed(1)} of 5</span>`}</div></div>
     <section class="card stack"><h2>Planned time by type</h2>${barRows(w)}</section>
     <section class="card stack"><h2>Study vs entertainment</h2>
       <div class="stacked" role="img" aria-label="${G.map(([k, l]) => l + ' ' + fmtDur(w.groups[k])).join(', ')}">${G.map(([k, l, c]) => w.groups[k] ? `<i style="width:${(w.groups[k] / Math.max(1, w.total) * 100).toFixed(1)}%;background:${c}"></i>` : '').join('')}</div>
       <div class="legend">${G.map(([k, l, c]) => `<span style="--dot:${c}">${l} <b>${fmtDur(w.groups[k])}</b></span>`).join('')}</div></section>
     <section class="card stack"><h2>Sleep</h2><p class="sub">Hours slept each night, from your check-ins.</p>${sleepChart(w)}</section>
-    <section class="card stack"><h2>Mood</h2><p class="sub">A bad day is information, not failure.</p>${moodChart(w)}</section>
-    <button class="btn ghost block" data-act="exportData">${ic('download')} Download my data (JSON)</button>
-    <p class="tiny muted" style="text-align:center">The file is created on this device. Nothing is uploaded.</p></main>`;
+    <section class="card stack"><h2>Mood</h2><p class="sub">Higher is better, the same 1 to 5 scale as your check-in. A bad day is information, not failure.</p>${moodChart(w)}<div class="legend">${FACES.map((f, i) => `<span style="--dot:var(--c-mood)">${i + 1} ${f} ${FACE_LABELS[i]}</span>`).join('')}</div></section>
+    <button class="btn ghost block" data-act="exportData">${ic('download')} Download a copy of my data</button>
+    <p class="tiny muted" style="text-align:center">A small .json text file, created on this device. Nothing is uploaded.</p></main>`;
 }
 
 function personCard(key, title) {
   const c = S.contacts[key];
   if (ui.editContact === key) return `<div class="stack" style="gap:10px;padding:12px 0;border-top:1px solid var(--line)"><b>${title}</b>
     <div class="field"><label for="cn-${key}">Name</label><input type="text" id="cn-${key}" maxlength="40" value="${esc(c.name)}" autocomplete="off"></div>
-    <div class="field"><label for="cp-${key}">Phone number</label><input type="tel" id="cp-${key}" maxlength="20" value="${esc(c.phone)}" autocomplete="off" inputmode="tel"></div>
-    <div class="row"><button class="btn sm" data-act="saveContact" data-v="${key}">Save</button><button class="btn sm ghost" data-act="cancelContact">Cancel</button></div></div>`;
+    <div class="field"><label for="cp-${key}">Phone number</label><input type="tel" id="cp-${key}" maxlength="20" value="${esc(c.phone)}" autocomplete="off" inputmode="tel" aria-describedby="ce-${key}" ${ui.contactError ? 'aria-invalid="true"' : ''}></div>
+    <p class="field-error" id="ce-${key}" role="alert">${esc(ui.contactError)}</p>
+    <div class="row"><button class="btn sm" data-act="saveContact" data-v="${key}">Save</button><button class="btn sm ghost" data-act="cancelContact">Cancel</button>${c.name || c.phone ? `<button class="btn link" data-act="removeContact" data-v="${key}">Remove</button>` : ''}</div></div>`;
   return `<div class="contact"><div class="grow"><div class="small muted">${title}</div>${c.name || c.phone ? `<div><b>${esc(c.name || 'Saved number')}</b></div><div class="num small">${esc(c.phone)}</div>` : `<div class="small muted">Not added yet</div>`}</div>
     <div class="row" style="flex-wrap:nowrap">${c.phone ? `<a class="btn sm" href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${ic('phone')} Call</a>` : ''}<button class="btn sm ${c.phone ? 'ghost' : 'soft'}" data-act="editContact" data-v="${key}">${c.phone ? 'Edit' : 'Add'}</button></div></div>`;
 }
@@ -750,28 +863,65 @@ function helpLine(h) {
 function viewHelp() {
   const h = CONTENT.helplines;
   return `<main class="stack"><section class="card help-card stack" style="gap:8px"><h1>You are not alone.</h1><p>A real person can help. Reaching out is a strong thing to do, not a weak one.</p></section>
-    <section class="card"><h2>Your people</h2><p class="sub">Saved on this device only.</p>${personCard('counselor', 'Campus counselor')}${personCard('trusted', 'A person I trust')}</section>
-    <section class="card"><h2>Helplines</h2><p class="sub">Tap to call. Calls are between you and the helpline; MindBridge sees nothing.</p>${helpLine(h.umang)}${helpLine(h.nccia)}${helpLine(h.rescue)}${helpLine(h.police)}</section>
+    <section class="card"><h2>Your people</h2>${privateTag('Saved on this device only')}${personCard('counselor', 'Campus counselor')}${personCard('trusted', 'A person I trust')}</section>
+    <section class="card"><h2>${ic('phone')} Helplines</h2><p class="sub">Tap to call. Calls are between you and the helpline; MindBridge sees nothing.</p>${helpLine(h.umang)}${helpLine(h.nccia)}${helpLine(h.rescue)}${helpLine(h.police)}</section>
     <section class="card"><h2>If someone is harassing you online</h2><p class="sub" style="margin-bottom:8px">It is not your fault. Take these steps in order.</p><ol class="steps small">${CONTENT.harassment.map(s => `<li>${esc(s)}</li>`).join('')}</ol></section>
     <p class="note">MindBridge is not a counselor and does not give mental-health advice. It points you to real people.</p></main>`;
 }
 
 function viewPrefs() {
   const f = S.profile.focusAreas, perm = 'Notification' in window ? Notification.permission : 'unsupported';
-  return `<main class="stack"><div class="row"><button class="icon-btn" data-act="go" data-v="today" aria-label="Back">${ic('back')}</button><h1>Settings</h1></div>
+  const d = MB.dataSummary(S);
+  return `<main class="stack"><div class="row"><button class="set-btn" data-act="go" data-v="${ui.prevTab}">${ic('back')}<span>Back</span></button><h1>Settings</h1></div>
     <section class="card stack"><h2>Focus areas</h2><p class="sub">Choose up to 4. They shape your plan on Today.</p><div class="chips">${CONTENT.focusAreas.map(x => `<button class="chip" data-act="focusSet" data-v="${x.id}" aria-pressed="${f.includes(x.id)}">${esc(x.label)}</button>`).join('')}</div></section>
     <section class="card stack"><h2>Reminders</h2>
       <label class="check" style="border:0"><input type="checkbox" data-act="notifToggle" ${S.settings.notificationsAllowed && perm === 'granted' ? 'checked' : ''} ${perm === 'unsupported' ? 'disabled' : ''}><span>Notify me 5 minutes before a session ends<br><span class="small muted">${perm === 'denied' ? 'Notifications are blocked in your browser settings.' : perm === 'unsupported' ? 'Not supported in this browser. The in-app banner still works.' : 'Optional. The in-app banner always works.'}</span></span></label></section>
-    <section class="card stack"><h2>Quiet hours defaults</h2><div class="row" style="flex-wrap:nowrap"><div class="field grow"><label for="qf2">From</label><input type="time" id="qf2" value="${S.settings.quietFrom}" data-bind="S.settings.quietFrom"></div><div class="field grow"><label for="qt2">Until</label><input type="time" id="qt2" value="${S.settings.quietTo}" data-bind="S.settings.quietTo"></div></div></section>
+    <section class="card stack"><h2>Quiet hours</h2><p class="sub">The same setting you see in Unwind.</p><div class="row" style="flex-wrap:nowrap"><div class="field grow"><label for="qf2">From</label><input type="time" id="qf2" value="${S.settings.quietFrom}" data-bind="S.settings.quietFrom"></div><div class="field grow"><label for="qt2">Until</label><input type="time" id="qt2" value="${S.settings.quietTo}" data-bind="S.settings.quietTo"></div></div></section>
     <section class="card stack"><h2>Appearance and language</h2><div class="chips">${[['auto', 'Match my phone'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) => `<button class="chip sm" data-act="theme" data-v="${v}" aria-pressed="${S.settings.theme === v}">${l}</button>`).join('')}</div>
       <div class="field"><label for="lang">Language</label><select id="lang" disabled><option>English</option><option>اردو (coming soon)</option></select></div></section>
-    <section class="card stack"><h2>Your data</h2><p class="small muted">Everything is stored only in this browser${memoryOnly ? ' (storage is blocked here, so data lasts until you close the page)' : ''}.</p>
-      <button class="btn ghost block" data-act="exportData">${ic('download')} Download my data (JSON)</button>
-      <button class="btn block" style="background:var(--help);color:#fff" data-act="deleteOpen">${ic('trash')} Delete all my data</button></section>
+    <section class="card stack" aria-labelledby="pd"><h2 id="pd" class="row" style="gap:8px">${ic('lock')} Privacy and your data</h2><p class="small muted">Everything is stored only in this browser${memoryOnly ? ' (storage is blocked here, so data lasts until you close the page)' : ''}. No account, no tracking, no server.</p>
+      <div><div class="stat"><span>Check-ins saved</span><b>${d.checkins}</b></div><div class="stat"><span>Sessions logged</span><b>${d.sessions}</b></div><div class="stat"><span>People in Get help</span><b>${d.people}</b></div><div class="stat"><span>Who can still call</span><b>${d.callers}</b></div></div>
+      <button class="btn ghost block" data-act="exportData">${ic('download')} Download a copy of my data</button>
+      <button class="btn ghost block" data-act="clearAsk" data-v="checkins" ${d.checkins ? '' : 'disabled'}>Delete check-ins only</button>
+      <button class="btn ghost block" data-act="clearAsk" data-v="sessions" ${d.sessions ? '' : 'disabled'}>Delete session history only</button>
+      <button class="btn block danger" data-act="deleteOpen">${ic('trash')} Delete all my data</button></section>
     <p class="tiny muted" style="text-align:center">MindBridge v1 · made by students for students · no account, no tracking</p></main>`;
 }
 
 /* ---------- modals ---------- */
+const CONFIRMS = {
+  finish: { title: 'End this session now?', text: 'It will be logged and the timer will stop.', yes: 'Yes, end and log it', no: 'Keep going', run: () => { ui.felt = null; finishSession(); } },
+  checkins: { title: 'Delete all check-ins?', text: 'Your mood and sleep history will be removed from this device. This cannot be undone.', yes: 'Delete check-ins', no: 'Keep them', danger: true, run: () => clearKind('checkins', 'Check-ins deleted.') },
+  sessions: { title: 'Delete session history?', text: 'Your logged sessions will be removed from this device. This cannot be undone.', yes: 'Delete history', no: 'Keep it', danger: true, run: () => clearKind('sessions', 'Session history deleted.') },
+  wdReset: { title: 'Restore the default list?', text: 'Steps you added yourself will be removed.', yes: 'Restore default list', no: 'Keep my list', run: () => { S.settings.windDownItems = []; ensureDefaults(); save(); toast(savedMsg('Default list restored.')); } }
+};
+function clearKind(kind, msg) {
+  MB.clearHistory(S, kind); save();
+  if (kind === 'checkins') ui.checkin = { mood: null, sleep: null, pulled: null };
+  toast(msg);
+}
+function askConfirm(id) { ui.confirm = id; ui.modal = 'confirm'; render(); }
+
+/* Calming exercise: updates the open dialog in place, so the page is not redrawn while someone is breathing. */
+let breathTimer = null, breathStart = 0, breathLast = '';
+function stopBreath() { if (breathTimer) { clearInterval(breathTimer); breathTimer = null; } }
+function drawBreath() {
+  const circle = document.getElementById('breather');
+  if (!circle || ui.modal !== 'breath') { stopBreath(); return; }
+  const p = MB.breathPhase(Date.now() - breathStart), pct = Math.round(p.progress * 100);
+  const bar = document.getElementById('bbar'); bar.firstElementChild.style.width = pct + '%'; bar.setAttribute('aria-valuenow', pct);
+  const key = p.phase + p.round;
+  if (key !== breathLast) {
+    breathLast = key;
+    circle.style.transition = 'transform ' + (p.phase === 'in' ? MB.BREATH.inMs : MB.BREATH.outMs) + 'ms ease-in-out';
+    circle.style.transform = p.phase === 'in' ? 'scale(1)' : 'scale(.6)';
+    document.getElementById('bword').textContent = p.phase === 'in' ? 'Breathe in' : p.phase === 'out' ? 'Breathe out' : 'Done';
+  }
+  document.getElementById('binfo').textContent = p.done ? 'Nicely done. That was one minute.' : 'Round ' + p.round + ' of ' + p.rounds + ' · ' + p.secondsLeft + ' s left';
+  if (p.done) { document.getElementById('bstop').textContent = 'Close'; stopBreath(); }
+}
+function startBreath() { stopBreath(); breathStart = Date.now(); breathLast = ''; drawBreath(); breathTimer = setInterval(drawBreath, 200); }
+
 function modalHtml() {
   const m = ui.modal; if (!m) return '';
   let body = '';
@@ -782,14 +932,27 @@ function modalHtml() {
       <div class="grid2">${CONTENT.reasons.map(x => `<button class="reason" data-act="pauseType" data-v="${x.id}">${ic(x.icon)}<b>${esc(x.label)}</b><small>suggested ${x.minutes} min</small></button>`).join('')}</div><button class="btn link" data-act="closeModal">Not now</button>`;
     else body = `<h2>${esc(reasonOf(u.type).label)}: how long?</h2><p class="sub">Edit the time if you like. You will get a warning 5 minutes before the end.</p>
       <div class="field"><div class="stepper"><button class="icon-btn" data-act="minStep" data-v="-5" aria-label="5 minutes less">${ic('minus')}</button><input type="number" id="mins" inputmode="numeric" min="1" max="240" value="${u.minutes}" data-bind="setup.minutes" aria-label="Minutes"><button class="icon-btn" data-act="minStep" data-v="5" aria-label="5 minutes more">${ic('plus')}</button></div>
-      <div class="chips">${[10, 15, 30, 45, 60].map(x => `<button class="chip sm" data-act="setMin" data-v="${x}" aria-pressed="${Number(u.minutes) === x}">${x}</button>`).join('')}</div></div>
+      <p class="field-error" id="mins-error" role="alert"></p>
+      <div class="chips">${[10, 15, 30, 45, 60].map(x => `<button class="chip sm" data-act="setMin" data-v="${x}" aria-pressed="${Number(u.minutes) === x}">${x} min</button>`).join('')}</div></div>
       <div class="field"><label for="goal">Goal (optional)</label><input type="text" id="goal" maxlength="80" value="${esc(u.goal)}" placeholder="${esc(reasonOf(u.type).goal)}" data-bind="setup.goal"></div>
-      <button class="btn block" data-act="startSession" data-autofocus>Start session</button><button class="btn ghost block" data-act="pauseBack">Back</button>`;
+      <button class="btn block" data-act="startSession" data-autofocus><span>Start session: <span data-mirror="setup.minutes">${esc(u.minutes)} min</span></span></button><button class="btn ghost block" data-act="pauseBack">Back</button>`;
   } else if (m === 'plan') {
     body = `<h2>Plan it with a friend</h2><p class="sub">Edit the message, then send it yourself. MindBridge never sends anything.</p><textarea id="plantext" aria-label="Message">${esc(ui.planText)}</textarea>
       <div class="row"><button class="btn" data-act="planCopy">${ic('copy')} ${ui.planCopied ? 'Copied' : 'Copy'}</button>${navigator.share ? `<button class="btn soft" data-act="planShare">${ic('share')} Share</button>` : ''}<a class="btn soft" id="wa" href="#" target="_blank" rel="noopener">Open in WhatsApp</a></div><button class="btn link" data-act="closeModal">Close</button>`;
   } else if (m === 'delete') {
-    body = `<h2>Delete all your data?</h2><p class="small muted">This removes your check-ins, sessions, contacts and settings from this device. It cannot be undone, and there is no copy anywhere else.</p><button class="btn block" style="background:var(--help);color:#fff" data-act="deleteConfirm">Yes, delete everything</button><button class="btn ghost block" data-act="closeModal" data-autofocus>Keep my data</button>`;
+    body = `<h2>Delete all your data?</h2><p class="small muted">This removes your check-ins, sessions, contacts and settings from this device. It cannot be undone, and there is no copy anywhere else.</p>
+      <button class="btn ghost block" data-act="exportData">${ic('download')} Download a copy first</button>
+      <label class="check" style="border:0"><input type="checkbox" id="delok" data-act="deleteArm"><span>I understand this cannot be undone</span></label>
+      <button class="btn block danger" id="delgo" data-act="deleteConfirm" disabled>Yes, delete everything</button><button class="btn ghost block" data-act="closeModal" data-autofocus>Keep my data</button>`;
+  } else if (m === 'confirm') {
+    const c = CONFIRMS[ui.confirm];
+    body = `<h2>${c.title}</h2><p class="small muted">${c.text}</p><button class="btn block ${c.danger ? 'danger' : ''}" data-act="confirmYes">${c.yes}</button><button class="btn ghost block" data-act="closeModal" data-autofocus>${c.no}</button>`;
+  } else if (m === 'breath') {
+    body = `<h2>One-minute breathing</h2><p class="sub">Follow the circle. Breathe gently. If you feel dizzy or uncomfortable, stop and breathe normally.</p>
+      <div class="breather" id="breather"><span class="breath-word" id="bword" aria-live="polite">Breathe in</span></div>
+      <div class="progress" role="progressbar" aria-label="Breathing progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bbar"><i style="width:0%"></i></div>
+      <p class="small" style="text-align:center;font-weight:700" id="binfo">Round 1 of 6 · 60 s left</p>
+      <button class="btn ghost block" data-act="closeModal" id="bstop" data-autofocus>Stop</button>`;
   } else if (m === 'checkinSaved') {
     const msg = ui.savedMood <= 2 ? 'Thank you for being honest. A bad day is information, not failure.' : ui.savedMood === 3 ? 'Thanks. A steady day is a good day.' : 'Good to hear. Notice what helped today.';
     body = `<h2>Saved.</h2><p>${msg}</p><button class="btn block" data-act="closeModal" data-autofocus>OK</button>`;
@@ -804,13 +967,21 @@ function activeBanner() {
   if (!over && !warn) return '';
   return `<div class="banner" role="alert" style="margin-bottom:12px"><div class="grow"><b>${over ? "Time's up." : '5 minutes left.'}</b><div class="small">${esc(reasonOf(a.type).label)}${a.goal ? ' · ' + esc(a.goal) : ''}</div></div><button class="btn sm warm" data-act="go" data-v="session">${over ? 'Wrap up' : 'Open'}</button></div>`;
 }
+function statusBanners() {
+  let out = '';
+  if (ui.crashed) out += `<div class="banner error" role="alert" style="margin-bottom:12px"><div><b>Something went wrong.</b><div class="small">Reload the page. What you already saved stays on this device.</div></div></div>`;
+  if (memoryOnly) out += `<div class="banner error" role="alert" style="margin-bottom:12px"><div><b>Saving is blocked in this browser.</b><div class="small">Your entries last only until you close this page.</div></div></div>`;
+  if (navigator.onLine === false) out += `<div class="banner calm" role="status" style="margin-bottom:12px"><div><b>You are offline.</b><div class="small">MindBridge still works. Phone calls still work too.</div></div></div>`;
+  return out;
+}
 function render() {
   const app = document.getElementById('app');
+  if (ui.modal !== 'breath') stopBreath();
   let html;
   if (!S.profile.consentAt) html = viewWelcome();
   else {
     const views = { today: viewToday, session: viewSession, unwind: viewUnwind, week: viewWeek, help: viewHelp, prefs: viewPrefs };
-    html = (ui.tab === 'prefs' ? '' : topBar()) + activeBanner() + (views[ui.tab] || viewToday)() + tabBar();
+    html = (ui.tab === 'prefs' ? '' : topBar()) + statusBanners() + activeBanner() + (views[ui.tab] || viewToday)() + tabBar();
   }
   app.innerHTML = html + modalHtml();
   if (ui.modal === 'plan') { const wa = document.getElementById('wa'); if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(ui.planText); }
@@ -818,7 +989,8 @@ function render() {
   document.title = S.active ? 'MindBridge · ' + fmtClock(MB.remainingMs(S.active, Date.now())) : 'MindBridge';
 }
 function go(tab) {
-  ui.tab = tab; ui.modal = null; ui.felt = null; ui.editContact = null; ui.wdEdit = false;
+  if (tab === 'prefs' && ui.tab !== 'prefs') ui.prevTab = ui.tab;
+  ui.tab = tab; ui.modal = null; ui.felt = null; ui.editContact = null; ui.wdEdit = false; ui.contactError = ''; ui.callerError = '';
   try { history.replaceState(null, '', '#' + (tab === 'help' ? 'get-help' : tab === 'week' ? 'my-week' : tab)); } catch (e) {}
   render(); window.scrollTo(0, 0);
 }
@@ -832,6 +1004,13 @@ function applyType(id) { const r = reasonOf(id); ui.setup.type = id; ui.setup.mi
 function setFocus(id, list, max) { const i = list.indexOf(id); if (i >= 0) list.splice(i, 1); else if (list.length < max) list.push(id); else toast('You can pick up to ' + max + '. Tap one to swap it out.'); }
 function startFromSetup() {
   const u = ui.setup;
+  const bad = MB.minutesError(u.minutes);
+  if (bad) {
+    const e = document.getElementById('mins-error'), i = document.getElementById('mins');
+    if (e) e.textContent = bad;
+    if (i) { i.setAttribute('aria-invalid', 'true'); i.focus(); }
+    return;
+  }
   const s = MB.startSession(S, { type: u.type, minutes: u.minutes, goal: u.goal, pair: u.type === 'study' && u.pairOn ? { type: u.pairType, minutes: u.pairMin } : null }, Date.now());
   if (!s) { toast('A session is already running.'); return; }
   save(); ui.modal = null; ui.setup.step = 1; ui.setup.goal = '';
@@ -845,13 +1024,15 @@ function finishSession() {
   render(); window.scrollTo(0, 0);
 }
 function exportData() {
+  try {
   const blob = new Blob([MB.exportJSON(S)], { type: 'application/json' }), url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href = url; a.download = 'mindbridge-my-data.json'; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000); toast('Data file created on this device.');
+  } catch (e) { toast('Could not create the file in this browser.'); }
 }
 function initCheckin() {
   const c = S.checkins.find(x => x.date === today());
-  if (c) ui.checkin = { mood: c.mood, sleep: c.sleepHours == null ? 7 : c.sleepHours, pulled: c.pulledBy || null };
+  if (c) ui.checkin = { mood: c.mood, sleep: c.sleepHours == null ? null : c.sleepHours, pulled: c.pulledBy || null };
 }
 
 const actions = {
@@ -861,12 +1042,19 @@ const actions = {
     if (!ui.welcome.focus.length) return;
     S.profile.focusAreas = ui.welcome.focus.slice(); S.profile.consentAt = Date.now(); ensureDefaults(); save(); applyTheme(); go('today');
   },
-  focusSet: v => { const f = S.profile.focusAreas.slice(); setFocus(v, f, MB.MAX_FOCUS); if (f.length) { S.profile.focusAreas = f; save(); } else toast('Keep at least one focus area.'); render(); },
+  focusSet: v => { const f = S.profile.focusAreas.slice(), full = f.length >= MB.MAX_FOCUS && !f.includes(v); setFocus(v, f, MB.MAX_FOCUS); if (!f.length) toast('Keep at least one focus area.'); else if (!full) { S.profile.focusAreas = f; save(); toast(savedMsg('Focus areas saved.')); } render(); },
+  toCheckin: () => { if (ui.tab !== 'today') go('today'); const h = document.getElementById('ci'); if (h) { document.getElementById('checkin').scrollIntoView({ block: 'start' }); h.focus({ preventScroll: true }); } },
+  breathOpen: () => { ui.modal = 'breath'; render(); startBreath(); },
+  undo: () => { const fn = undoFn; undoFn = null; if (fn) { fn(); save(); render(); toast('Restored.'); } },
+  finishAsk: () => askConfirm('finish'),
+  clearAsk: v => askConfirm(v),
+  confirmYes: () => { const c = CONFIRMS[ui.confirm]; ui.modal = null; if (c) c.run(); render(); },
+  deleteArm: (v, el) => { const b = document.getElementById('delgo'); if (b) b.disabled = !el.checked; },
   mood: v => { ui.checkin.mood = Number(v); render(); },
   pulled: v => { ui.checkin.pulled = ui.checkin.pulled === v ? null : v; render(); },
   saveCheckin: () => {
     if (!ui.checkin.mood) return;
-    const entry = { date: today(), mood: ui.checkin.mood, sleepHours: Number(ui.checkin.sleep), pulledBy: ui.checkin.pulled };
+    const entry = { date: today(), mood: ui.checkin.mood, sleepHours: ui.checkin.sleep == null ? null : Number(ui.checkin.sleep), pulledBy: ui.checkin.pulled, savedAt: Date.now() };
     S.checkins = S.checkins.filter(c => c.date !== entry.date).concat(entry).sort((a, b) => a.date < b.date ? -1 : 1).slice(-120);
     save(); ui.savedMood = entry.mood; ui.modal = 'checkinSaved'; render();
   },
@@ -883,8 +1071,7 @@ const actions = {
   pairMin: v => { ui.setup.pairMin = Number(v); render(); },
   startSession: startFromSetup,
   startPaired: () => { const s = MB.startPaired(S, Date.now()); if (s) { save(); toast('Window started. Enjoy it, and stop when the timer says.'); go('session'); } },
-  clearPair: () => { S.pair = null; save(); render(); },
-  finishNow: () => { ui.felt = null; finishSession(); },
+  clearPair: () => { const old = S.pair; S.pair = null; save(); render(); toast('Reward window removed.', () => { S.pair = old; }); },
   felt: v => { ui.felt = ui.felt === v ? null : v; render(); },
   endSession: finishSession,
   extend: () => { if (MB.extendActive(S, Date.now())) { save(); toast('5 more minutes. This is your one extension.'); render(); } },
@@ -898,28 +1085,40 @@ const actions = {
     render();
   },
   planShare: () => { const el = document.getElementById('plantext'); ui.planText = el.value; navigator.share({ text: ui.planText }).catch(() => {}); },
-  addContact: () => { const el = document.getElementById('ac'), v = el.value.trim(); if (!v) return; S.settings.allowedContacts.push(v.slice(0, 30)); save(); render(); },
-  rmContact: v => { S.settings.allowedContacts.splice(Number(v), 1); save(); render(); },
-  wdTick: v => { const d = S.windDownDone; if (d.date !== today()) { d.date = today(); d.ids = []; } const i = d.ids.indexOf(v); if (i >= 0) d.ids.splice(i, 1); else d.ids.push(v); save(); render(); },
+  addContact: () => {
+    const el = document.getElementById('ac'), v = el.value.trim().slice(0, 30), list = S.settings.allowedContacts;
+    ui.callerError = !v ? 'Type a name first.' : list.some(n => n.toLowerCase() === v.toLowerCase()) ? v + ' is already on the list.' : list.length >= 20 ? 'The list is full (20 names).' : '';
+    if (!ui.callerError) { list.push(v); save(); toast(savedMsg(v + ' can still call.')); }
+    render(); if (ui.callerError) document.getElementById('ac').focus();
+  },
+  rmContact: v => { const i = Number(v), [name] = S.settings.allowedContacts.splice(i, 1); save(); render(); toast('Removed ' + name + '.', () => S.settings.allowedContacts.splice(i, 0, name)); },
+  wdTick: v => { const d = S.windDownDone; if (d.date !== today()) { d.date = today(); d.ids = []; } const i = d.ids.indexOf(v); if (i >= 0) d.ids.splice(i, 1); else d.ids.push(v); save(); render(); const items = S.settings.windDownItems, n = items.filter(x => d.ids.includes(x.id)).length; if (i < 0) toast(n === items.length ? 'Wind-down complete. Sleep well.' : n + ' of ' + items.length + ' done.'); },
   wdEdit: () => { ui.wdEdit = !ui.wdEdit; render(); },
-  wdRemove: v => { S.settings.windDownItems = S.settings.windDownItems.filter(x => x.id !== v); save(); render(); },
-  wdAdd: () => { const el = document.getElementById('wdnew'), v = el.value.trim(); if (!v) return; S.settings.windDownItems.push({ id: 'u' + Date.now().toString(36), text: v.slice(0, 60) }); save(); render(); },
-  wdReset: () => { S.settings.windDownItems = []; ensureDefaults(); save(); render(); },
-  editContact: v => { ui.editContact = v; render(); },
-  cancelContact: () => { ui.editContact = null; render(); },
-  saveContact: v => { S.contacts[v] = { name: document.getElementById('cn-' + v).value.trim().slice(0, 40), phone: document.getElementById('cp-' + v).value.trim().slice(0, 20) }; save(); ui.editContact = null; toast('Saved on this device.'); render(); },
-  theme: v => { S.settings.theme = v; save(); applyTheme(); render(); },
+  wdRemove: v => { const list = S.settings.windDownItems, i = list.findIndex(x => x.id === v); if (i < 0) return; if (list.length === 1) { toast('Keep at least one step.'); return; } const [item] = list.splice(i, 1); save(); render(); toast('Step removed.', () => S.settings.windDownItems.splice(i, 0, item)); },
+  wdAdd: () => { const el = document.getElementById('wdnew'), v = el.value.trim(); if (!v) { toast('Type the step first.'); el.focus(); return; } S.settings.windDownItems.push({ id: 'u' + Date.now().toString(36), text: v.slice(0, 60) }); save(); render(); toast(savedMsg('Step added.')); },
+  wdReset: () => askConfirm('wdReset'),
+  editContact: v => { ui.editContact = v; ui.contactError = ''; render(); },
+  cancelContact: () => { ui.editContact = null; ui.contactError = ''; render(); },
+  saveContact: v => {
+    const name = document.getElementById('cn-' + v).value.trim().slice(0, 40), phone = document.getElementById('cp-' + v).value.trim().slice(0, 20);
+    ui.contactError = !name && !phone ? 'Add a name or a number.' : MB.phoneError(phone);
+    if (ui.contactError) { document.getElementById('ce-' + v).textContent = ui.contactError; const f = document.getElementById('cp-' + v); f.setAttribute('aria-invalid', 'true'); f.focus(); return; }
+    S.contacts[v] = { name, phone }; save(); ui.editContact = null; render(); toast(savedMsg('Saved on this device.'));
+  },
+  removeContact: v => { const old = S.contacts[v]; S.contacts[v] = { name: '', phone: '' }; save(); ui.editContact = null; ui.contactError = ''; render(); toast('Contact removed.', () => { S.contacts[v] = old; }); },
+  theme: v => { S.settings.theme = v; save(); applyTheme(); render(); toast(savedMsg('Appearance saved.')); },
   notifToggle: async (v, el) => {
     if (!('Notification' in window)) return;
     if (!el.checked) { S.settings.notificationsAllowed = false; save(); render(); return; }
     let p = Notification.permission; if (p === 'default') { try { p = await Notification.requestPermission(); } catch (e) {} }
     S.settings.notificationsAllowed = p === 'granted'; save(); render();
+    toast(p === 'granted' ? 'Reminders are on.' : 'Notifications were not allowed. The in-app banner still works.');
   },
   exportData,
   deleteOpen: () => { ui.modal = 'delete'; render(); },
   deleteConfirm: () => {
     S = MB.deleteAll(localStorage, STORE_KEY); ensureDefaults();
-    ui.modal = null; ui.tab = 'today'; ui.welcome.focus = []; ui.checkin = { mood: null, sleep: 7, pulled: null };
+    loadError = false; ui.modal = null; ui.tab = 'today'; ui.welcome.focus = []; ui.checkin = { mood: null, sleep: null, pulled: null };
     document.documentElement.removeAttribute('data-theme'); try { history.replaceState(null, '', location.pathname); } catch (e) {}
     render(); toast('All your data is deleted.');
   }
@@ -933,12 +1132,22 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => {
   const el = e.target;
   if (el.matches('input[type=checkbox][data-act]')) { const fn = actions[el.dataset.act]; if (fn) fn(el.dataset.v, el, e); return; }
-  if (el.dataset.bind && el.dataset.bind.startsWith('S.')) { setPath(el.dataset.bind, el.value); save(); render(); }
+  if (el.dataset.bind && el.dataset.bind.startsWith('S.')) {
+    if (!el.value) { toast('Choose a time.'); render(); return; }
+    setPath(el.dataset.bind, el.value); save(); render();
+    toast(savedMsg('Quiet hours saved: ' + fmt12(S.settings.quietFrom) + ' to ' + fmt12(S.settings.quietTo) + '.'));
+  }
 });
 document.addEventListener('input', e => {
   const b = e.target.dataset && e.target.dataset.bind; if (!b || b.startsWith('S.')) return;
-  setPath('ui.' + b, e.target.type === 'number' || e.target.type === 'range' ? e.target.value : e.target.value);
-  document.querySelectorAll('[data-mirror="' + b + '"]').forEach(n => { n.textContent = e.target.value; });
+  setPath('ui.' + b, e.target.value);
+  const unit = b === 'checkin.sleep' ? ' h' : b === 'setup.minutes' ? ' min' : '';
+  document.querySelectorAll('[data-mirror="' + b + '"]').forEach(n => { n.textContent = e.target.value + unit; });
+  if (b === 'setup.minutes') {
+    const bad = MB.minutesError(e.target.value), err = document.getElementById('mins-error');
+    if (err) err.textContent = bad;
+    e.target.setAttribute('aria-invalid', bad ? 'true' : 'false');
+  }
 });
 function setPath(path, val) {
   const parts = path.split('.'), root = parts[0] === 'S' ? S : ui; let o = root;
@@ -970,10 +1179,16 @@ function tick() {
     clock.textContent = fmtClock(rem);
     const ring = document.getElementById('ring'), C = 2 * Math.PI * 98;
     if (ring) ring.setAttribute('stroke-dashoffset', (C * (1 - Math.max(0, rem) / (MB.totalMin(a) * 60000))).toFixed(1));
+    const pbar = document.getElementById('pbar');
+    if (pbar) { const p = pctLeft(a, now); pbar.firstElementChild.style.width = p + '%'; pbar.setAttribute('aria-valuenow', p); document.getElementById('pct').textContent = p; }
   }
 }
 setInterval(tick, 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+
+window.addEventListener('online', () => { if (!ui.modal) render(); });
+window.addEventListener('offline', () => { if (!ui.modal) render(); });
+window.addEventListener('error', () => { if (ui.crashed) return; ui.crashed = true; try { render(); } catch (e) {} });
 
 /* ---------- boot ---------- */
 applyTheme(); initCheckin(); ui.tab = tabFromHash(); render(); tick();

@@ -34,6 +34,20 @@ Deploy: upload the folder to Netlify, GitHub Pages or any static host. Nothing e
 | Get help | Counselor and trusted person (yours), helplines, harassment steps | I10 |
 | Settings | Focus areas, reminders, quiet hours, theme, export, **delete all** | Privacy rule |
 
+## Design principles (Don Norman's seven)
+
+| Principle | Where to see it |
+|---|---|
+| Discoverability | Quick actions on Today, labelled Settings button, five labelled tabs |
+| Feedback | Toasts, "Saved today at", timer ring and progress bar, breathing phases, error messages |
+| Conceptual models | "How it works", kitchen timer, diary check-in, bedtime checklist |
+| Affordances | Hover and press states, 44 px targets, flat information vs bordered controls |
+| Signifiers | Tick on selected items, arrows, icons with words, "Private" lock label |
+| Mapping | Mood 1 to 5 left to right and bottom to top, ring and bar both show time left |
+| Constraints | Input limits, confirm before ending or deleting, Undo, delete-all needs a tick |
+
+**Calm breathing** (added with this update): a one-minute guided exercise, in for 4 seconds and out for 6, with progress and a Stop button.
+
 ## Safety by design
 
 - **No account, no tracking.** No login, name, email or phone number. No cookies, no analytics, no external scripts, fonts or images. A unit test fails if any network call or third-party link is added.
@@ -62,4 +76,4 @@ All shared text (reasons and default minutes, reframe cards, offline ideas, wind
 
 - `index.html`: the whole app (styles, content, logic)
 - `manifest.webmanifest`, `sw.js`, `icon*.png/svg`: install as an app and work offline
-- `test/core.test.mjs`: 14 unit tests (timers, warning, single extension, study-then-play unlock, heavy-days rule, quiet hours, weekly summary, delete-all, migration, privacy checks)
+- `test/core.test.mjs`: 19 unit tests (timers, warning, single extension, study-then-play unlock, heavy-days rule, quiet hours, weekly summary, delete-all, migration, breathing exercise, input rules, privacy controls, privacy checks)

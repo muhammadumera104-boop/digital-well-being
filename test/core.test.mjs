@@ -148,3 +148,47 @@ test('safety: no shaming mechanics (streaks, scores, leaderboards)', () => {
   const lower = html.toLowerCase();
   for (const bad of ['streak', 'leaderboard', 'you failed', 'bad habit']) assert.equal(lower.includes(bad), false, bad);
 });
+
+test('calming exercise: six rounds of 4 s in and 6 s out, ending at one minute', () => {
+  assert.equal(MB.breathPhase(0).phase, 'in');
+  assert.equal(MB.breathPhase(3999).phase, 'in');
+  assert.equal(MB.breathPhase(4000).phase, 'out');
+  assert.equal(MB.breathPhase(10000).round, 2);
+  assert.equal(MB.breathPhase(30000).progress, 0.5);
+  assert.equal(MB.breathPhase(59999).done, false);
+  const end = MB.breathPhase(75000);
+  assert.deepEqual([end.done, end.phase, end.round, end.secondsLeft, end.progress], [true, 'done', 6, 0, 1]);
+});
+
+test('constraints: minutes must be a whole number from 1 to 240', () => {
+  for (const ok of [1, '45', 240]) assert.equal(MB.minutesError(ok), '', String(ok));
+  for (const bad of ['', '0', 241, '2.5', 'abc', -5]) assert.notEqual(MB.minutesError(bad), '', String(bad));
+});
+
+test('constraints: phone numbers accept digits and common separators only', () => {
+  for (const ok of ['', '1799', '+92 300 1234567', '(021) 123-4567']) assert.equal(MB.phoneError(ok), '', ok);
+  for (const bad of ['abc', '12', '0300-ABC', '<script>']) assert.notEqual(MB.phoneError(bad), '', bad);
+});
+
+test('privacy controls: data summary, and one kind of history can be deleted without touching the rest', () => {
+  const st = MB.defaultState();
+  st.checkins.push({ date: '2026-11-09', mood: 3, sleepHours: null });
+  MB.startSession(st, { type: 'study', minutes: 30 }, T0); MB.endActive(st, T0 + 30 * MIN);
+  st.contacts.trusted = { name: 'Friend', phone: '' };
+  assert.deepEqual({ ...MB.dataSummary(st) }, { checkins: 1, sessions: 1, people: 1, callers: 0 });
+  assert.equal(MB.clearHistory(st, 'checkins'), true);
+  assert.equal(st.checkins.length, 0);
+  assert.equal(st.sessions.length, 1);
+  assert.equal(MB.clearHistory(st, 'sessions'), true);
+  assert.equal(st.sessions.length, 0);
+  assert.equal(st.contacts.trusted.name, 'Friend');
+  assert.equal(MB.clearHistory(st, 'everything'), false);
+});
+
+test('check-in without a sleep value stays unknown, not invented', () => {
+  const st = MB.defaultState();
+  st.checkins.push({ date: '2026-11-09', mood: 3, sleepHours: null });
+  const w = MB.weekSummary(st, '2026-11-09');
+  assert.equal(w.avgSleep, null);
+  assert.equal(MB.isHeavy(st.checkins[0]), false);
+});
