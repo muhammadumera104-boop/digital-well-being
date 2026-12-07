@@ -39,10 +39,10 @@ Deploy: upload the folder to Netlify, GitHub Pages or any static host. Nothing e
 | Principle | Where to see it |
 |---|---|
 | Discoverability | Quick actions on Today, labelled Settings button, five labelled tabs |
-| Feedback | Toasts, "Saved today at", timer ring and progress bar, breathing phases, error messages |
+| Feedback | Toasts, "Saved today at", timer ring and progress bar, breathing phases with a short vibration on each change, error messages |
 | Conceptual models | "How it works", kitchen timer, diary check-in, bedtime checklist |
-| Affordances | Hover and press states, 44 px targets, flat information vs bordered controls |
-| Signifiers | Tick on selected items, arrows, icons with words, "Private" lock label |
+| Affordances | Hover and press states, 48 px targets, flat information vs bordered controls |
+| Signifiers | "Need help now?" button on every screen, tick on selected items, arrows, icons with words, "Only you can see this" lock label |
 | Mapping | Mood 1 to 5 left to right and bottom to top, ring and bar both show time left |
 | Constraints | Input limits, confirm before ending or deleting, Undo, delete-all needs a tick |
 
